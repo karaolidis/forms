@@ -210,6 +210,7 @@ class FormsServiceTest extends TestCase {
 				'questions' => [
 					[
 						'id' => 1,
+						'correlationId' => '01936b7e-0000-7000-8000-000000000001',
 						'formId' => 42,
 						'order' => 1,
 						'type' => 'dropdown',
@@ -221,6 +222,7 @@ class FormsServiceTest extends TestCase {
 						'options' => [
 							[
 								'id' => 1,
+								'correlationId' => '01936b7e-0000-7000-8000-000000000011',
 								'questionId' => 1,
 								'text' => 'Option 1',
 								'order' => null,
@@ -228,6 +230,7 @@ class FormsServiceTest extends TestCase {
 							],
 							[
 								'id' => 2,
+								'correlationId' => '01936b7e-0000-7000-8000-000000000012',
 								'questionId' => 1,
 								'text' => 'Option 2',
 								'order' => null,
@@ -238,6 +241,7 @@ class FormsServiceTest extends TestCase {
 					],
 					[
 						'id' => 2,
+						'correlationId' => '01936b7e-0000-7000-8000-000000000002',
 						'formId' => 42,
 						'order' => 2,
 						'type' => 'short',
@@ -313,6 +317,7 @@ class FormsServiceTest extends TestCase {
 		// Questions
 		$question1 = new Question();
 		$question1->setId(1);
+		$question1->setCorrelationId('01936b7e-0000-7000-8000-000000000001');
 		$question1->setFormId(42);
 		$question1->setOrder(1);
 		$question1->setType('dropdown');
@@ -324,6 +329,7 @@ class FormsServiceTest extends TestCase {
 		$question1->setDescription('This is our first question.');
 		$question2 = new Question();
 		$question2->setId(2);
+		$question2->setCorrelationId('01936b7e-0000-7000-8000-000000000002');
 		$question2->setFormId(42);
 		$question2->setOrder(2);
 		$question2->setType('short');
@@ -340,10 +346,12 @@ class FormsServiceTest extends TestCase {
 		// Options
 		$option1 = new Option();
 		$option1->setId(1);
+		$option1->setCorrelationId('01936b7e-0000-7000-8000-000000000011');
 		$option1->setQuestionId(1);
 		$option1->setText('Option 1');
 		$option2 = new Option();
 		$option2->setId(2);
+		$option2->setCorrelationId('01936b7e-0000-7000-8000-000000000012');
 		$option2->setQuestionId(1);
 		$option2->setText('Option 2');
 		$this->optionMapper->expects($this->any())

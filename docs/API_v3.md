@@ -70,6 +70,7 @@ When more than 100 questions lost jumps, which only a reorder can cause, `remove
 - Questions can jump to a later question or to the end of the form with the extra settings `goTo` (per answer, on dropdown, radio and linear scale questions) or `next` (after the question, on the other types with jumps), never both (see [Jumps](DataStructure.md#jumps)). Jumps to questions of other forms are rejected, jumps for options that are not options of the question are removed, deleting an option removes its jumps, and narrowing a linear scale removes the jumps of the values that are gone. Submissions and submission updates ignore answers to the questions the jumps skip and do not require them, the path ends at an unanswered question with a jump per answer past the following question, and an answer "Other" needs a text where the question has a jump for "Other". Updating, reordering and copying questions removes jumps to the question itself, to an earlier question or into the middle of another section; the response header `X-Forms-Adjusted` then lists the questions concerned under `removed-jumps` (see [Adjustments by the server](#adjustments-by-the-server)). Copying or importing a form drops such jumps as well, without the header, as these create a new form.
 - Link shares may have the permission `results_summary`: anyone with the link can see the summary of the responses at `/apps/forms/s/{shareHash}/summary` and through `GET /api/v3/forms/{formId}/summary/{shareHash}` (see [Get the public summary of Form Submissions](#get-the-public-summary-of-form-submissions)). Together with `results_summary`, the permission `results_responses` also shows the answers to the other questions and every response, through `GET /api/v3/forms/{formId}/responses/{shareHash}` (see [Get the public Form Submissions](#get-the-public-form-submissions)).
 - `GET /api/v3/forms/{formId}/summary` returns the answer totals per question for the results summary, so clients no longer need to load every submission for it (see [Get the summary of Form Submissions](#get-the-summary-of-form-submissions)).
+- Questions and options carry a read-only `correlationId`, a UUID that form copies keep (see [Data Structure](DataStructure.md)). Sending `correlationId` in an update of a question or an option is rejected with **Status-Code Forbidden**.
 - In API version 3.0 the following endpoints were introduced/changed:
     - `GET /api/v3/forms/{formId}/questions` to get all questions of a form
     - `GET /api/v3/forms/{formId}/questions/{questionId}` to get a single question
@@ -214,6 +215,7 @@ Returns the full-depth object of the requested form (without submissions).
   "questions": [
     {
       "id": 1,
+      "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000001",
       "formId": 3,
       "order": 1,
       "type": "dropdown",
@@ -223,12 +225,14 @@ Returns the full-depth object of the requested form (without submissions).
       "options": [
         {
           "id": 1,
+          "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000002",
           "questionId": 1,
           "text": "Option 1",
           "order": null
         },
         {
           "id": 2,
+          "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000003",
           "questionId": 1,
           "text": "Option 2",
           "order": null
@@ -239,6 +243,7 @@ Returns the full-depth object of the requested form (without submissions).
     },
     {
       "id": 2,
+      "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000004",
       "formId": 3,
       "order": 2,
       "type": "file",
@@ -352,6 +357,7 @@ Returns the questions and options of the given form (without submissions).
 "data": [
   {
     "id": 1,
+    "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000007",
     "formId": 3,
     "order": 1,
     "type": "dropdown",
@@ -361,12 +367,14 @@ Returns the questions and options of the given form (without submissions).
     "options": [
       {
         "id": 1,
+        "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000008",
         "questionId": 1,
         "text": "Option 1",
         "order": null
       },
       {
         "id": 2,
+        "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000009",
         "questionId": 1,
         "text": "Option 2",
         "order": null
@@ -377,6 +385,7 @@ Returns the questions and options of the given form (without submissions).
   },
   {
     "id": 2,
+    "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000a",
     "formId": 3,
     "order": 2,
     "type": "file",
@@ -411,6 +420,7 @@ Returns the questions and options of the given form (without submissions).
 ```
 "data": {
   "id": 3,
+  "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000b",
   "formId": 3,
   "order": 3,
   "type": "short",
@@ -440,6 +450,7 @@ Returns the requested question and options of the given form (without submission
 ```
 "data": {
     "id": 1,
+    "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000c",
     "formId": 3,
     "order": 1,
     "type": "dropdown",
@@ -449,12 +460,14 @@ Returns the requested question and options of the given form (without submission
     "options": [
       {
         "id": 1,
+        "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000d",
         "questionId": 1,
         "text": "Option 1",
         "order": null
       },
       {
         "id": 2,
+        "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000e",
         "questionId": 1,
         "text": "Option 2"
         "order": null
@@ -585,6 +598,7 @@ Contains only manipulative question-endpoints. To retrieve options, request the 
 "data": [
   {
     "id": 7,
+    "correlationId": "0193b8e2-4c1a-7d2e-9f3b-00000000000f",
     "questionId": 1,
     "order": 1,
     "text": "test",
@@ -811,6 +825,7 @@ Get all Submissions to a Form
   "questions": [
     {
       "id": 1,
+      "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000013",
       "formId": 3,
       "order": 1,
       "type": "dropdown",
@@ -819,18 +834,21 @@ Get all Submissions to a Form
       "options": [
         {
           "id": 1,
+          "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000014",
           "questionId": 1,
           "text": "Option 1",
           "order": null
         },
         {
           "id": 27,
+          "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000015",
           "questionId": 1,
           "text": "Option 2",
           "order": null
         },
         {
           "id": 30,
+          "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000016",
           "questionId": 1,
           "text": "Option 3",
           "order": null
@@ -840,6 +858,7 @@ Get all Submissions to a Form
     },
     {
       "id": 2,
+      "correlationId": "0193b8e2-4c1a-7d2e-9f3b-000000000017",
       "formId": 3,
       "order": 2,
       "type": "short",
