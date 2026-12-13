@@ -264,7 +264,7 @@ class Constants {
 		'optionsLimitMax' => ['integer'],
 		'optionsLimitMin' => ['integer'],
 		'shuffleOptions' => ['boolean'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_MULTIPLEUNIQUE = [
@@ -288,13 +288,13 @@ class Constants {
 		'textNotContains' => ['string'],
 		'validationType' => ['string'],
 		'validationRegex' => ['string'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_LONG = [
 		'lengthMax' => ['integer'],
 		'lengthMin' => ['integer'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_FILE = [
@@ -302,7 +302,7 @@ class Constants {
 		'allowedFileExtensions' => ['array'],
 		'maxAllowedFilesCount' => ['integer'],
 		'maxFileSize' => ['integer'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_DATEPOLL = [
@@ -310,7 +310,7 @@ class Constants {
 		'yesLimitPerPerson' => ['integer', 'NULL'],
 		'yesLimitPerSlot' => ['integer', 'NULL'],
 		'timeZone' => ['string'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const DATEPOLL_VOTE_YES = 'yes';
@@ -326,14 +326,14 @@ class Constants {
 		'dateMax' => ['string', 'integer', 'NULL'],
 		'dateMin' => ['string', 'integer', 'NULL'],
 		'dateRange' => ['boolean', 'NULL'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_TIME = [
 		'timeMax' => ['string', 'NULL'],
 		'timeMin' => ['string', 'NULL'],
 		'timeRange' => ['boolean', 'NULL'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	// should be in sync with FileTypes.js
@@ -364,14 +364,14 @@ class Constants {
 		'columns' => ['array'],
 		'questionType' => ['string'],
 		'rows' => ['array'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	/**
 	 * A content block shows a title, a description and optionally one image, video or audio item; it takes no answer.
 	 */
 	public const EXTRA_SETTINGS_CONTENT = [
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	/**
@@ -392,15 +392,15 @@ class Constants {
 
 	public const EXTRA_SETTINGS_RANKING = [
 		'shuffleOptions' => ['boolean'],
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_COLOR = [
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_SECTION = [
-		'next' => ['integer', 'string'],
+		'next' => ['string'],
 	];
 
 	public const EXTRA_SETTINGS_GRID_QUESTION_TYPE = [
